@@ -12,7 +12,7 @@
  */
 
 // >>>>> PASTE YOUR DEPLOYED GOOGLE APPS SCRIPT WEB APP URL HERE <<<<<
-const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbxPtSNpJxFE1hvnr97bt4HgyQ-2HOqyhpYi5Pg30kWmozylDu-OcxM93npGwHHhqCJb/exec";
+const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbzKq_qa_x6Hb-v4rkfu4HfSfLIp5aC2zRMs_1KQTCG-PKM9HmLnbTJO2LNrSc9AJ9iG/exec";
 
 const API = (function () {
   const STORAGE_KEY_GAS_URL = "scanguard_gas_url";
