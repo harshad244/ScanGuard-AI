@@ -1,10 +1,4 @@
-/**
- * ============================================================================
- * SCANGUARD AI - ADMIN PANEL CONTROLLER (admin.js)
- * ============================================================================
- * Handles user management, global scan audit logs, AI engine status, and API settings.
- * ============================================================================
- */
+
 
 const Admin = (function () {
   function init() {
@@ -53,7 +47,7 @@ const Admin = (function () {
     if (!tbody) return;
 
     if (users.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="7" class="text-center text-muted py-4">No users found.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="8" class="text-center text-muted py-4">No users found.</td></tr>';
       return;
     }
 
@@ -63,6 +57,7 @@ const Admin = (function () {
                                      '<span class="badge bg-danger-subtle text-danger border-danger-subtle">Disabled</span>';
       const roleBadge = u.role === "admin" ? '<span class="badge bg-primary-subtle text-primary border-primary-subtle">ADMIN</span>' :
                                             '<span class="badge bg-light text-dark border">USER</span>';
+      const lastLogin = u.last_login ? new Date(u.last_login).toLocaleString() : '—';
 
       return `
         <tr>
@@ -72,6 +67,7 @@ const Admin = (function () {
           <td>${roleBadge}</td>
           <td>${statusBadge}</td>
           <td class="small text-muted">${u.created_at ? new Date(u.created_at).toLocaleDateString() : '—'}</td>
+          <td class="small text-muted">${escapeHtml(lastLogin)}</td>
           <td>
             <div class="btn-group btn-group-sm">
               <button class="btn btn-outline-secondary toggle-user-btn" data-id="${u.user_id}" title="Toggle Active/Disabled">
